@@ -3,6 +3,18 @@
 {
 	"name": "CloudChat Dev Container",
 	"build": { "dockerfile": "Dockerfile" },
+	"initializeCommand": ["bash", ".devcontainer/initialize.sh"],
+	"remoteUser": "node",
+	"mounts": [
+		"source=${localEnv:HOME}/.npmrc,target=/home/node/.npmrc,type=bind,readonly",
+		"source=${localEnv:HOME}/.cache/cloudchat-devcontainer/pip.conf,target=/etc/pip.conf,type=bind,readonly",
+		"source=${localEnv:HOME}/.config/uv/uv.toml,target=/home/node/.config/uv/uv.toml,type=bind,readonly"
+	],
+	"containerEnv": {
+		"NPM_CONFIG_USERCONFIG": "/home/node/.npmrc",
+		"PIP_CONFIG_FILE": "/etc/pip.conf",
+		"UV_CONFIG_FILE": "/home/node/.config/uv/uv.toml"
+	},
 	"forwardPorts": [4000, 3000, 3001],
 	"postCreateCommand": "bash -i ./.devcontainer/postcreate.sh",
 	"customizations": {
